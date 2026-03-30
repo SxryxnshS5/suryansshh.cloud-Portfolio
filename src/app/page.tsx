@@ -27,11 +27,13 @@ export default function Home() {
           </AnimateIn>
           <AnimateIn variant='fadeUp' delay={0.4}>
             <p className='text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mb-6'>
-              UK-Based Full-Stack Developer Specialising in .NET & Desktop
-              Applications I design and develop robust, scalable, and elegant
-              desktop software using C# and modern .NET technologies—delivering
-              maintainable solutions with clean architecture and industry-grade
-              performance.
+              Final-year Computer Science student at Newcastle University,
+              graduating June 2026 with a First Class. Previously a Software
+              Engineering Placement Student at Oxford Instruments (Andor),
+              shipping production features in C# and C++ for a real-time
+              scientific acquisition platform used in research labs worldwide.
+              I build across systems, mobile, and full-stack — from on-device
+              LLM inference to cross-platform apps and CI/CD pipelines.
             </p>
           </AnimateIn>
 
@@ -53,7 +55,6 @@ export default function Home() {
           <div className='space-y-8'>
             <ul className='space-y-8'>
               {visibleProjects.map((project, index) => {
-                // const delay = 0.3 + (index < initialProjectCount ? index : index - initialProjectCount) * 0.1;
                 const delay = 0.3 + index * 0.1
                 return (
                   <AnimateIn key={index} variant='fadeLeft' delay={delay}>
@@ -71,7 +72,7 @@ export default function Home() {
                               GitHub <ExternalLink className='w-3 h-3' />
                             </a>
                           ) : null}
-                          {/* {project.link ? (
+                          {project.link ? (
                             <a
                               href={project.link}
                               target='_blank'
@@ -80,7 +81,7 @@ export default function Home() {
                             >
                               View <ExternalLink className='w-3 h-3' />
                             </a>
-                          ) : null} */}
+                          ) : null}
                         </div>
                       </div>
                       <p className='text-sm text-zinc-500 dark:text-zinc-400 mb-2'>
@@ -104,7 +105,6 @@ export default function Home() {
                 )
               })}
             </ul>
-            {}
           </div>
         </section>
       </AnimateIn>
@@ -130,7 +130,7 @@ export default function Home() {
                     <li className='group hover:translate-x-1 transition-all duration-300 ease-out'>
                       <div className='flex flex-col sm:flex-row sm:items-baseline justify-between mb-1'>
                         <h3 className='text-md font-medium'>
-                          {job.role} {job.role === 'Freelance' ? '' : 'at'}{' '}
+                          {job.role} {job.role === 'Co-Founder' ? 'at' : 'at'}{' '}
                           {job.company}
                         </h3>
                         <span className='text-xs text-zinc-400 dark:text-zinc-500'>
@@ -220,104 +220,98 @@ export default function Home() {
 
 const projects = [
   {
-    title: 'Python-Playwright-StockScraper API',
+    title: '1nm – On-Device LLM Flutter Plugin',
     description:
-      'A Flask-based API that scrapes stock data using Playwright and BeautifulSoup.',
-    github: 'https://github.com/SxryxnshS5/Python-Playwright-StockScraper-API',
-    technologies: [
-      'Python',
-      'Flask',
-      'Playwright',
-      'BeautifulSoup',
-      'Github Actions',
-    ],
+      'Open-source Flutter plugin that simplifies integrating llama.cpp-based language models into Android apps, abstracting native setup and enabling local LLM inference via a simple API. 7 GitHub stars.',
+    github: 'https://github.com/SxryxnshS5/onenm_local_llm',
+    link: 'https://pub.dev',
+    technologies: ['C++', 'Dart', 'Kotlin', 'Flutter', 'llama.cpp'],
   },
   {
-    title: 'Rangined-Image Processing Tool',
+    title: 'Convolution Image Processor',
     description:
-      'Software designed to facilitate various image processing tasks such as loading, saving, grayscale conversion, and batch image compression into a ZIP archive.',
+      'WPF application with a custom convolution engine built from scratch, enabling real-time image processing with adjustable kernel parameters using the MVVM pattern.',
+    github: 'https://github.com/SxryxnshS5/ConvolutionImageProcessor',
+    technologies: ['C#', 'WPF', 'XAML', 'MVVM'],
+  },
+  {
+    title: 'Rangined – Image Processing Tool',
+    description:
+      'Batch image processor with 98.6% speed improvement from v1 to v2 via multithreading and direct memory access. Supports grayscale conversion and ZIP compression.',
     github: 'https://github.com/SxryxnshS5/Rangined-Image_Processing_Tool',
     technologies: ['C#', 'XAML', 'Multithreading'],
   },
   {
-    title: 'Likhaan-Text Editor',
+    title: 'Python Playwright StockScraper API',
     description:
-      'A lightweight, feature-rich text editing tool developed using Windows Forms in C#.',
-    github: 'https://github.com/SxryxnshS5/Likhaan-Text_Editor',
-    technologies: ['C#', 'Windows Forms', 'Github Actions'],
+      'Flask API that scrapes real-time Indian stock data using Playwright and BeautifulSoup, with automated updates via GitHub Actions and deployment on Render.',
+    github: 'https://github.com/SxryxnshS5/Python-Playwright-StockScraper-API',
+    technologies: ['Python', 'Flask', 'Playwright', 'BeautifulSoup', 'GitHub Actions'],
   },
   {
-    title: 'ThreatSnap',
+    title: 'QuickDoc Manager',
     description:
-      'ThreatSnap is an AI-powered backend system that uses YOLOv8 and GPT-4o to detect threats from CCTV footage and send real-time alerts via a simple web interface.',
-    github: 'https://github.com/SxryxnshS5/ThreatSnap',
-    technologies: ['Python', 'Flask', 'OpenAI gpt-4o', 'Yolo-v8'],
+      'Offline-first document organiser built with Flutter for iOS and Android, letting users group files into topic-based spaces with optional per-person organisation.',
+    link: 'https://apps.apple.com',
+    technologies: ['Flutter', 'Dart', 'iOS', 'Android'],
   },
   {
-    title: 'FeedForward',
+    title: 'Raah – Social Travel App',
     description:
-      'FeedForward is a food sharing website aimed at reducing food waste and fighting hunger by allowing users to create and collect food adverts.',
-    github: 'https://github.com/SxryxnshS5/FeedForward',
-    technologies: ['Python', 'Flask'],
+      'Cross-platform travel logging app with interactive maps, Firestore, auth, real-time messaging, and analytics. Live on the Play Store.',
+    link: 'https://play.google.com',
+    technologies: ['Flutter', 'Dart', 'Firebase', 'Firestore'],
   },
 ]
 
 const experience = [
   {
+    role: 'App Development Intern',
+    company: 'Additive Intelligence',
+    period: 'Feb 2026 – Present',
+    description:
+      'Building a Swift iOS application for clinical facial analysis at a medical AI startup, integrating third-party 3D face-scanning libraries and consuming REST APIs for secure data transfer.',
+    technologies: ['Swift', 'iOS', 'REST APIs'],
+  },
+  {
     role: 'Software Engineering Placement Student',
-    company: 'Oxford Instruments - Andor',
-    period: 'Jul 2025 - Present',
+    company: 'Oxford Instruments – Andor',
+    period: 'Jul 2024 – Jun 2025',
     description:
-      'Developing production-grade desktop software in C# and XAML for advanced scientific instruments, with a focus on scalable architecture and precision engineering.',
-    technologies: ['C#', 'XAML', 'NUnit', 'Azure DevOps'],
+      'Built and shipped production features for Fusion, a real-time scientific acquisition platform deployed in research labs worldwide. Developed a scratch-built C++ algorithm improving processing speed by ~80%. Owned an end-to-end hardware–software integration project from design to production. Nominated for Placement Student of the Year; awarded company tuition fee sponsorship.',
+    technologies: ['C#', 'C++', 'WPF', 'XAML', 'NUnit', 'Moq', 'Azure DevOps', 'TeamCity', 'Docker', 'TDD'],
   },
   {
-    role: 'Shopify App Developer',
-    company: 'HexisLab',
-    period: 'Oct 2024 - Mar 2025',
+    role: 'E-Commerce Web Developer',
+    company: 'Hexis Lab',
+    period: 'Oct 2024 – Mar 2025',
     description:
-      'Customized Shopify and WordPress websites, enhancing performance, SEO, and user experience while managing ads and social media remotely.',
-    technologies: ['Shopify', 'Liquid', 'JavaScript'],
+      'Managed and optimised Shopify and WordPress sites, growing organic traffic by ~400% through SEO and performance tuning. Reduced page load time by ~2.1s via theme customisation and asset optimisation. Nominated for Intern of the Year.',
+    technologies: ['Shopify', 'Liquid', 'WordPress', 'JavaScript', 'SEO'],
   },
   {
-    role: 'Web Development Intern',
-    company: 'Newcastle University',
-    period: 'Oct 2023 - May 2024',
+    role: 'Full-Stack Web Developer Intern',
+    company: 'Newcastle University – School of ECLS',
+    period: 'Oct 2023 – Apr 2024',
     description:
-      'Rebranded and improved an academic e-journal site with modern UI/UX design and frontend development using HTML, CSS, and JavaScript.',
+      'Rebuilt and deployed a production academic journal platform, improving branding, usability, and maintainability. Also coded a TMD clinical questionnaire now used by the Royal College of Surgeons of England.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'CMS'],
   },
   {
-    role: 'Web Development Intern',
+    role: 'Full-Stack Web Developer Intern',
     company: 'The Naked Baking Company',
-    period: 'Feb 2023 - Apr 2023',
+    period: 'Feb 2023 – Apr 2023',
     description:
-      'Designed and built a full e-commerce website with integrated fulfillment APIs, enabling seamless online operations and improved customer experience.',
+      'Designed and built a complete e-commerce website with fulfilment API integration, enabling the company\'s online operations and streamlining order processing.',
     technologies: ['Shopify', 'Liquid', 'JavaScript'],
   },
   {
-    role: 'Co-Founder',
-    company: 'Zerdence Technologies',
-    period: 'May 2020 - Sep 2022',
+    role: 'Co-Founder & Full-Stack Developer',
+    company: 'Zerdence Technologies LLP',
+    period: 'May 2020 – Sep 2022',
     description:
-      'Co-founded and led full-stack development for 10+ client projects, generating ₹200K+ in revenue through custom websites and software solutions.',
-    technologies: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'WordPress',
-      'MERN',
-      'Shopify',
-      'Flutter',
-    ],
-  },
-  {
-    role: 'Co-Founder',
-    company: 'HopeTides',
-    period: 'Apr 2020 - Aug 2022',
-    description:
-      'Built and managed a COVID-19 resource platform, ran donation drives, and led digital outreach to support underserved communities during crisis periods.',
-    technologies: [],
+      'Co-founded a web agency generating ₹200,000+ in revenue, building and delivering websites for 10+ clients across SMEs and schools. Led a team of 4–5 professionals.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'WordPress', 'Flutter'],
   },
 ]
 
@@ -327,12 +321,32 @@ const tools = [
     title: 'C#',
   },
   {
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg',
+    title: 'C++',
+  },
+  {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg',
     title: '.NET Core',
   },
   {
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg',
+    title: 'Flutter',
+  },
+  {
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg',
+    title: 'Dart',
+  },
+  {
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg',
+    title: 'Swift',
+  },
+  {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg',
     title: 'Azure DevOps',
+  },
+  {
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
+    title: 'Docker',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
@@ -343,28 +357,20 @@ const tools = [
     title: 'Flask',
   },
   {
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg',
-    title: 'Flutter',
-  },
-  {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg',
     title: 'Firebase',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-    title: 'Javascript',
+    title: 'JavaScript',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-    title: 'Typescript',
+    title: 'TypeScript',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
     title: 'React',
-  },
-  {
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-    title: 'NodeJS',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
@@ -376,11 +382,7 @@ const tools = [
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg',
-    title: 'Github Actions',
-  },
-  {
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
-    title: 'Docker',
+    title: 'GitHub Actions',
   },
   {
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg',
